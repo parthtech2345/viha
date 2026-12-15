@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO } from "@/data/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -244,64 +245,84 @@ export default function ContactPage() {
         <div className="contact-grid grid gap-8 lg:grid-cols-5 lg:items-stretch">
           {/* Contact Details */}
           <div className="lg:col-span-2">
-            <div className="flex h-full flex-col gap-6 rounded-2xl bg-[#154695] p-6 text-white shadow-md sm:p-8">
-              <div className="inline-flex w-fit items-center rounded-xl bg-white px-5 py-3 shadow-xs">
+            <div className="flex h-full flex-col gap-6 rounded-2xl bg-[#263F52] p-6 text-white shadow-md sm:p-8">
+              <div className="flex w-full items-center justify-center">
                 <Image
                   src="/images/Asset 1 (1).svg"
                   alt="Viha Enterprises"
-                  width={160}
-                  height={48}
-                  className="h-12 w-auto object-contain"
+                  width={280}
+                  height={84}
+                  className="h-20 w-auto object-contain sm:h-24"
                 />
               </div>
-              <h2 className="text-lg font-extrabold text-[#8CC63F]">
-                {COMPANY_INFO.name}
-              </h2>
-              <div className="mt-6 space-y-5 text-sm text-sky-100">
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
-                    Phone
-                  </div>
-                  <div className="mt-1 space-y-1 font-semibold text-white">
-                    {COMPANY_INFO.phones.map((ph) => (
-                      <div key={ph}>
-                        <a href={`tel:${ph.replace(/\s+/g, "")}`} className="hover:underline">
-                          {ph}
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
-                    Email
-                  </div>
-                  <div className="mt-1 font-semibold text-white">
-                    <a
-                      href={`mailto:${COMPANY_INFO.email}`}
-                      className="hover:underline"
-                    >
-                      {COMPANY_INFO.email}
-                    </a>
+              <div className="mt-2 flex flex-1 flex-col justify-between gap-3 text-sm text-sky-100">
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3.5 transition hover:border-[#159FD0]/50 hover:bg-white/10">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#A6CE39]">
+                    <Phone className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                      Phone
+                    </div>
+                    <div className="mt-1 space-y-0.5 font-semibold text-white">
+                      {COMPANY_INFO.phones.map((ph) => (
+                        <div key={ph}>
+                          <a
+                            href={`tel:${ph.replace(/\s+/g, "")}`}
+                            className="hover:text-[#A6CE39] hover:underline"
+                          >
+                            {ph}
+                          </a>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
-                    Website
-                  </div>
-                  <div className="mt-1 font-semibold text-white">
-                    {COMPANY_INFO.website}
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3.5 transition hover:border-[#159FD0]/50 hover:bg-white/10">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#A6CE39]">
+                    <Mail className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                      Email
+                    </div>
+                    <div className="mt-1 font-semibold text-white">
+                      <a
+                        href={`mailto:${COMPANY_INFO.email}`}
+                        className="hover:text-[#A6CE39] hover:underline"
+                      >
+                        {COMPANY_INFO.email}
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
-                    Address
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3.5 transition hover:border-[#159FD0]/50 hover:bg-white/10">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#A6CE39]">
+                    <Globe className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                      Website
+                    </div>
+                    <div className="mt-1 font-semibold text-white">
+                      {COMPANY_INFO.website}
+                    </div>
                   </div>
-                  <div className="mt-1 leading-relaxed text-white">
-                    {COMPANY_INFO.address}
+                </div>
+
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3.5 transition hover:border-[#159FD0]/50 hover:bg-white/10">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#A6CE39]">
+                    <MapPin className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                      Address
+                    </div>
+                    <div className="mt-1 leading-relaxed text-white">
+                      {COMPANY_INFO.address}
+                    </div>
                   </div>
                 </div>
               </div>
