@@ -29,9 +29,9 @@ export default function Navbar() {
           <Image
             src="/images/Asset 1 (1).svg"
             alt="Viha Enterprises"
-            width={160}
-            height={48}
-            className="h-10 w-auto object-contain sm:h-12"
+            width={220}
+            height={64}
+            className="h-11 w-auto object-contain sm:h-12 lg:h-14"
             priority
           />
         </Link>

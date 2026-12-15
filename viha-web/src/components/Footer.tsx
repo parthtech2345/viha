@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY_INFO } from "@/data/catalog";
+import { COMPANY_INFO, PRODUCT_CATEGORIES } from "@/data/catalog";
 
 const SOCIAL_LINKS = [
   {
@@ -43,18 +43,18 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t-4 border-[#8CC63F] bg-[#154695] text-white">
+    <footer className="border-t-4 border-[#8CC63F] bg-[#263F52] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <div className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-xs">
+            <div className="inline-flex items-center">
               <Image
                 src="/images/Asset 1 (1).svg"
                 alt="Viha Enterprises"
-                width={160}
-                height={48}
-                className="h-11 w-auto object-contain"
+                width={240}
+                height={72}
+                className="h-16 w-auto object-contain sm:h-20"
               />
             </div>
             <p className="mt-4 text-sm leading-relaxed text-sky-100">
@@ -108,6 +108,27 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Categories */}
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#8CC63F]">
+              Categories
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-sky-100">
+              {PRODUCT_CATEGORIES.filter((cat) => cat.slug !== "all")
+                .slice(0, 5)
+                .map((cat) => (
+                  <li key={cat.slug}>
+                    <Link
+                      href={`/products?category=${cat.slug}`}
+                      className="hover:text-white hover:underline"
+                    >
+                      {cat.name}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+
           {/* Contact Info */}
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#8CC63F]">
@@ -116,7 +137,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-sky-100">
               <li>
                 <span className="font-semibold text-white">Phone:</span>{" "}
-                {COMPANY_INFO.phones.join(" | ")}
+                <a
+                  href={`tel:${COMPANY_INFO.phones[0].replace(/\s+/g, "")}`}
+                  className="hover:text-white hover:underline"
+                >
+                  {COMPANY_INFO.phones[0]}
+                </a>
               </li>
               <li>
                 <span className="font-semibold text-white">Email:</span>{" "}
@@ -128,19 +154,28 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <span className="font-semibold text-white">Website:</span>{" "}
-                {COMPANY_INFO.website}
-              </li>
-              <li>
-                <span className="font-semibold text-white">Address:</span>{" "}
-                {COMPANY_INFO.address}
+                <span className="font-semibold text-white">Location:</span>{" "}
+                GIDC, Vapi, Gujarat
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-sky-200">
-          © 2026 {COMPANY_INFO.name}. All rights reserved.
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-6 text-center text-xs text-sky-200 sm:flex-row">
+          <span>
+            © 2026 {COMPANY_INFO.name}. All rights reserved.
+          </span>
+          <span>
+            Designed and developed by{" "}
+            <a
+              href="https://rndtechnosoft.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white transition hover:text-[#A6CE39] hover:underline"
+            >
+              Rnd Technosoft
+            </a>
+          </span>
         </div>
       </div>
     </footer>
