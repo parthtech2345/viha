@@ -61,48 +61,31 @@ export default function HomePage() {
 
   useGSAP(
     () => {
-      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out", clearProps: "opacity,transform" } });
       heroTl
-        .from(".hero-eyebrow", {
-          opacity: 0,
-          y: 10,
-          duration: 0.45,
-        })
-        .from(
+        .fromTo(".hero-eyebrow", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 })
+        .fromTo(
           ".hero-word",
-          {
-            opacity: 0,
-            y: 24,
-            duration: 0.5,
-            stagger: 0.08,
-          },
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.07 },
           "-=0.2"
         )
-        .from(
+        .fromTo(
           ".hero-desc",
-          {
-            opacity: 0,
-            y: 20,
-            duration: 0.55,
-          },
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.45 },
           "-=0.2"
         )
-        .from(
+        .fromTo(
           ".hero-btn",
-          {
-            opacity: 0,
-            y: 16,
-            duration: 0.45,
-            stagger: 0.12,
-          },
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.4, stagger: 0.1 },
           "-=0.25"
         )
-        .from(
+        .fromTo(
           ".hero-trust",
-          {
-            opacity: 0,
-            duration: 0.5,
-          },
+          { opacity: 0 },
+          { opacity: 1, duration: 0.4 },
           "-=0.15"
         );
 
