@@ -3,7 +3,7 @@ module.exports = {
     {
       name: "viha-web",
       script: "node_modules/next/dist/bin/next",
-      args: "start -p 3002",
+      args: "start -p 3004",
       cwd: __dirname,
       instances: 1,
       autorestart: true,
@@ -11,7 +11,7 @@ module.exports = {
       max_memory_restart: "1G",
       env: {
         NODE_ENV: "production",
-        PORT: 3002,
+        PORT: 3004,
       },
     },
   ],
