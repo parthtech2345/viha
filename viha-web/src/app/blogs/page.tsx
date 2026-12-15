@@ -22,19 +22,41 @@ export default function BlogsPage() {
       {/* Header Banner */}
       <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-16 text-white sm:min-h-[340px]">
         <Image
-          src="/images/blogs-banner.jpg"
-          alt="Viha Enterprises Packaging Blogs"
+          src="/images/Industrial Workspace Blog Setup.png"
+          alt="Viha Enterprises Industrial Workspace Blog Setup"
           fill
-          className="object-cover object-right"
+          className="object-cover object-center"
           priority
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#091c3e]/85 via-[#091c3e]/50 to-transparent" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-extrabold sm:text-5xl">Our Blogs</h1>
         </div>
       </section>
 
       {/* Blog Grid - 3 Cards (Image + Title only) */}
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A6CE39]" />
+              Insights &amp; Guides
+            </h2>
+            <p className="mt-3 text-3xl font-extrabold tracking-tight text-[#091c3e] sm:text-4xl">
+              Packaging{" "}
+              <span className="text-[#154695]">Knowledge Hub</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="h-8 w-0.5 shrink-0 bg-[#159FD0]" />
+            <p className="text-sm text-slate-600 sm:text-base">
+              Practical guides on strapping machinery, consumables, and line
+              efficiency.
+            </p>
+          </div>
+        </div>
+
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, idx) => (
             <Link
@@ -61,17 +83,29 @@ export default function BlogsPage() {
       </div>
 
       {/* FAQs */}
-      <section className="mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0095D9]">
-            Got Questions?
-          </p>
-          <h2 className="mt-1 text-3xl font-extrabold text-[#154695]">
-            Frequently Asked Questions
-          </h2>
+      <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A6CE39]" />
+              Got Questions?
+            </h2>
+            <p className="mt-3 text-3xl font-extrabold tracking-tight text-[#091c3e] sm:text-4xl">
+              Frequently Asked{" "}
+              <span className="text-[#154695]">Questions</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="h-8 w-0.5 shrink-0 bg-[#159FD0]" />
+            <p className="text-sm text-slate-600 sm:text-base">
+              Quick answers on strapping machines, consumables, and shrink
+              films.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-8 space-y-4">
+        <div className="space-y-4">
           {[
             {
               q: "How do I choose between a semi-automatic and fully automatic strapping machine?",

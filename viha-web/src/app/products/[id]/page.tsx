@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PP_STRAP_INFO, PRODUCTS } from "@/data/catalog";
+import GsapRevealWrapper from "@/components/GsapRevealWrapper";
 
 export function generateStaticParams() {
   return [...PRODUCTS.map((product) => ({ id: product.id })), { id: "pp-strap" }];
@@ -16,7 +17,7 @@ export default async function ProductDetailPage({
 
   if (id === "pp-strap") {
     return (
-      <div className="bg-slate-50 pb-20">
+      <GsapRevealWrapper className="overflow-x-clip bg-slate-50 pb-20">
         {/* Breadcrumb */}
         <div className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 text-xs font-semibold text-slate-500 sm:px-6 lg:px-8">
@@ -160,7 +161,7 @@ export default async function ProductDetailPage({
             </div>
           </div>
         </section>
-      </div>
+      </GsapRevealWrapper>
     );
   }
 
@@ -175,7 +176,7 @@ export default async function ProductDetailPage({
   ).slice(0, 3);
 
   return (
-    <div className="bg-slate-50 pb-20">
+    <GsapRevealWrapper className="overflow-x-clip bg-slate-50 pb-20">
       {/* Breadcrumb */}
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 text-xs font-semibold text-slate-500 sm:px-6 lg:px-8">
@@ -336,6 +337,6 @@ export default async function ProductDetailPage({
           </div>
         )}
       </section>
-    </div>
+    </GsapRevealWrapper>
   );
 }

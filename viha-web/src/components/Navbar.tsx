@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import VihaLogoMark from "./VihaLogoMark";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -26,7 +26,14 @@ export default function Navbar() {
           className="flex items-center focus:outline-none"
           aria-label="Viha Enterprises Home"
         >
-          <VihaLogoMark className="h-10 w-auto sm:h-11" />
+          <Image
+            src="/images/Asset 1 (1).svg"
+            alt="Viha Enterprises"
+            width={160}
+            height={48}
+            className="h-10 w-auto object-contain sm:h-12"
+            priority
+          />
         </Link>
 
         {/* Desktop Navigation - Centered */}

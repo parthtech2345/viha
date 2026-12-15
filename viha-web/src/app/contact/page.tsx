@@ -1,10 +1,14 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { COMPANY_INFO } from "@/data/catalog";
-import VihaLogoMark from "@/components/VihaLogoMark";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function ContactForm() {
   const searchParams = useSearchParams();
@@ -149,29 +153,103 @@ function ContactForm() {
 }
 
 export default function ContactPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from(".contact-hero-title", {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+      });
+
+      gsap.from(".contact-grid > div", {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: ".contact-grid",
+          start: "top 88%",
+          once: true,
+        },
+      });
+
+      gsap.utils.toArray<HTMLElement>(".reveal-header").forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    },
+    { scope: containerRef }
+  );
+
   return (
-    <div className="bg-slate-50 pb-20">
+    <div ref={containerRef} className="overflow-x-clip bg-slate-50 pb-20">
       {/* Header Banner */}
       <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-16 text-white sm:min-h-[340px]">
         <Image
-          src="/images/contact-banner.jpg"
+          src="/images/Smart Factory Teamwork Banner.png"
           alt="Contact Viha Enterprises"
           fill
-          className="object-cover object-right"
+          className="object-cover object-center"
           priority
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#091c3e]/85 via-[#091c3e]/50 to-transparent" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold sm:text-5xl">Contact Us</h1>
+          <h1 className="contact-hero-title text-3xl font-extrabold sm:text-5xl">
+            Contact Us
+          </h1>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-5 lg:items-stretch">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A6CE39]" />
+              Get In Touch
+            </h2>
+            <p className="mt-3 text-3xl font-extrabold tracking-tight text-[#091c3e] sm:text-4xl">
+              Contact <span className="text-[#154695]">Our Team</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="h-8 w-0.5 shrink-0 bg-[#159FD0]" />
+            <p className="text-sm text-slate-600 sm:text-base">
+              Reach out for machinery quotes, specifications, or service support.
+            </p>
+          </div>
+        </div>
+
+        <div className="contact-grid grid gap-8 lg:grid-cols-5 lg:items-stretch">
           {/* Contact Details */}
           <div className="lg:col-span-2">
             <div className="flex h-full flex-col gap-6 rounded-2xl bg-[#154695] p-6 text-white shadow-md sm:p-8">
               <div className="inline-flex w-fit items-center rounded-xl bg-white px-5 py-3 shadow-xs">
-                <VihaLogoMark className="h-14 w-auto" />
+                <Image
+                  src="/images/Asset 1 (1).svg"
+                  alt="Viha Enterprises"
+                  width={160}
+                  height={48}
+                  className="h-12 w-auto object-contain"
+                />
               </div>
               <h2 className="text-lg font-extrabold text-[#8CC63F]">
                 {COMPANY_INFO.name}
@@ -243,14 +321,22 @@ export default function ContactPage() {
 
         {/* Google Map Section */}
         <section className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-          <div className="border-b border-slate-100 px-6 py-5 sm:px-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0095D9]">
-              Visit Our Facility
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold text-[#154695]">
-              Find Us on Google Maps
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">{COMPANY_INFO.address}</p>
+          <div className="flex flex-col justify-between gap-6 border-b border-slate-100 px-6 py-6 sm:px-8 lg:flex-row lg:items-end">
+            <div>
+              <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#A6CE39]" />
+                Visit Our Facility
+              </h2>
+              <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#091c3e] sm:text-3xl">
+                Find Us on{" "}
+                <span className="text-[#154695]">Google Maps</span>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="h-8 w-0.5 shrink-0 bg-[#159FD0]" />
+              <p className="text-sm text-slate-600">{COMPANY_INFO.address}</p>
+            </div>
           </div>
           <div className="h-[360px] w-full sm:h-[420px]">
             <iframe
@@ -265,14 +351,25 @@ export default function ContactPage() {
         </section>
 
         {/* FAQs Section */}
-        <section className="mx-auto mt-14 max-w-4xl">
-          <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0095D9]">
-              Quick Answers
-            </p>
-            <h2 className="mt-1 text-3xl font-extrabold text-[#154695]">
-              Frequently Asked Questions
-            </h2>
+        <section className="mx-auto mt-16 max-w-7xl">
+          <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#A6CE39]" />
+                Quick Answers
+              </h2>
+              <p className="mt-3 text-3xl font-extrabold tracking-tight text-[#091c3e] sm:text-4xl">
+                Frequently Asked{" "}
+                <span className="text-[#154695]">Questions</span>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="h-8 w-0.5 shrink-0 bg-[#159FD0]" />
+              <p className="text-sm text-slate-600 sm:text-base">
+                Quick answers on quotes, facility visits, and delivery support.
+              </p>
+            </div>
           </div>
 
           <div className="mt-8 space-y-4">
