@@ -15,6 +15,8 @@ function ContactForm() {
   const searchParams = useSearchParams();
   const initialProduct = searchParams.get("product") || "";
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -22,9 +24,27 @@ function ContactForm() {
   const [product, setProduct] = useState(initialProduct);
   const [message, setMessage] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, company, phone, email, product, message }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to send inquiry.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -294,20 +314,6 @@ export default function ContactPage() {
                       >
                         {COMPANY_INFO.email}
                       </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-3.5 transition hover:border-[#159FD0]/50 hover:bg-white/10">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#A6CE39]">
-                    <Globe className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
-                      Website
-                    </div>
-                    <div className="mt-1 font-semibold text-white">
-                      {COMPANY_INFO.website}
                     </div>
                   </div>
                 </div>
