@@ -20,7 +20,7 @@ export default function BlogsPage() {
   return (
     <div className="bg-slate-50 pb-20">
       {/* Header Banner */}
-      <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-16 text-white sm:min-h-[340px]">
+      <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-14 text-white sm:min-h-[340px]">
         <Image
           src="/images/Industrial Workspace Blog Setup.png"
           alt="Viha Enterprises Industrial Workspace Blog Setup"

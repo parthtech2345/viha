@@ -110,7 +110,7 @@ export default function AboutClient() {
   return (
     <div ref={containerRef} className="overflow-x-clip bg-white">
       {/* Page Header */}
-      <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#154695] py-20 text-white sm:min-h-[380px] sm:py-24 lg:min-h-[440px]">
+      <section className="relative flex min-h-[300px] items-center overflow-hidden bg-[#154695] py-14 text-white sm:min-h-[380px] sm:py-14 lg:min-h-[440px]">
         <Image
           src="/images/Collaborative Engineers on the Factory Floor.png"
           alt="Viha Enterprises Engineers on the Factory Floor"
@@ -127,7 +127,7 @@ export default function AboutClient() {
       </section>
 
       {/* About Section */}
-      <section className="about-section mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="about-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           {/* Left: Company Exterior Image */}
           <div className="about-image relative">
@@ -215,7 +215,7 @@ export default function AboutClient() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="reveal-section mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="reveal-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="reveal-header mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
@@ -329,7 +329,7 @@ export default function AboutClient() {
       </section>
 
       {/* Quality Assurance */}
-      <section className="reveal-section mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="reveal-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="reveal-header mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
@@ -390,7 +390,7 @@ export default function AboutClient() {
       </section>
 
       {/* FAQs */}
-      <section className="reveal-section bg-slate-50 py-16">
+      <section className="reveal-section bg-slate-50 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="reveal-header mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>

@@ -236,7 +236,7 @@ export default function HomePage() {
           </div>
 
           {/* Left-side Content */}
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-24">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-14">
             <div className="w-full lg:w-[45%]">
               <p className="hero-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#159FD0]">
                 INDUSTRIAL PACKAGING SOLUTIONS
@@ -286,7 +286,7 @@ export default function HomePage() {
       </section>
 
       {/* About Section */}
-      <section className="about-section reveal-section mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="about-section reveal-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           {/* Left: Company Exterior Image */}
           <div className="about-image relative">
@@ -374,7 +374,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="why-section reveal-section bg-slate-50 py-20">
+      <section className="why-section reveal-section bg-slate-50 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="why-header-left">
@@ -421,7 +421,7 @@ export default function HomePage() {
       </section>
 
       {/* Product Categories */}
-      <section className="reveal-section mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="reveal-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
@@ -470,7 +470,7 @@ export default function HomePage() {
       </section>
 
       {/* Our Clientele */}
-      <section className="reveal-section bg-slate-50 py-16">
+      <section className="reveal-section bg-slate-50 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -517,7 +517,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQs Section */}
-      <section className="reveal-section mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="reveal-section mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <h2 className="inline-flex items-center gap-2 rounded-full border border-[#159FD0]/30 bg-[#159FD0]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#154695]">
@@ -556,9 +556,8 @@ export default function HomePage() {
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#159FD0] transition-transform duration-200 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-5 w-5 shrink-0 text-[#159FD0] transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 {isOpen && (
@@ -593,16 +592,10 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact"
+                href="/contact#contact-form"
                 className="inline-flex items-center justify-center rounded-lg bg-[#154695] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#159FD0]"
               >
                 Request a Quote →
-              </Link>
-              <Link
-                href="/products"
-                className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#091c3e] transition hover:border-[#159FD0] hover:text-[#154695]"
-              >
-                Explore Products
               </Link>
             </div>
           </div>

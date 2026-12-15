@@ -65,7 +65,7 @@ export default function Navbar() {
         {/* Right CTA Button */}
         <div className="hidden items-center md:flex">
           <Link
-            href="/contact"
+            href="/contact#contact-form"
             className="rounded-lg bg-[#0095D9] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#154695]"
           >
             Request Quote

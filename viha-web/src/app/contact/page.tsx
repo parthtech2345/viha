@@ -27,7 +27,10 @@ function ContactForm() {
   }
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div
+      id="contact-form"
+      className="scroll-mt-24 flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+    >
       <h2 className="text-xl font-extrabold text-[#154695]">
         Send an Inquiry
       </h2>
@@ -201,7 +204,7 @@ export default function ContactPage() {
   return (
     <div ref={containerRef} className="overflow-x-clip bg-slate-50 pb-20">
       {/* Header Banner */}
-      <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-16 text-white sm:min-h-[340px]">
+      <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-14 text-white sm:min-h-[340px]">
         <Image
           src="/images/Smart Factory Teamwork Banner.png"
           alt="Contact Viha Enterprises"

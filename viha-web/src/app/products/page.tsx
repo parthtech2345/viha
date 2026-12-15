@@ -108,7 +108,7 @@ function ProductsContent() {
   return (
     <div ref={containerRef} className="overflow-x-clip bg-slate-50 pb-20">
       {/* Header Banner */}
-      <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-16 text-white sm:min-h-[340px]">
+      <section className="relative flex min-h-[280px] items-center overflow-hidden bg-[#154695] py-14 text-white sm:min-h-[340px]">
         <Image
           src="/images/Modern Industrial Packaging Line.png"
           alt="Viha Enterprises Modern Industrial Packaging Line"
@@ -155,11 +155,10 @@ function ProductsContent() {
                 key={cat.slug}
                 type="button"
                 onClick={() => setActiveCategory(cat.slug)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${
-                  activeCategory === cat.slug
+                className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${activeCategory === cat.slug
                     ? "bg-[#091c3e] text-white shadow-xs"
                     : "bg-slate-100 text-slate-600 hover:bg-[#159FD0]/10 hover:text-[#154695]"
-                }`}
+                  }`}
               >
                 {cat.name}
               </button>
@@ -275,9 +274,8 @@ function ProductsContent() {
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#159FD0] transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-5 w-5 shrink-0 text-[#159FD0] transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
                   {isOpen && (
@@ -299,7 +297,7 @@ export default function ProductsPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
+        <div className="mx-auto max-w-7xl px-4 py-14 text-sm text-slate-500">
           Loading products...
         </div>
       }

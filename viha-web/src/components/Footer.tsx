@@ -44,7 +44,7 @@ const SOCIAL_LINKS = [
 export default function Footer() {
   return (
     <footer className="border-t-4 border-[#8CC63F] bg-[#154695] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Brand */}
           <div>
