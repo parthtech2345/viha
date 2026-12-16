@@ -575,7 +575,7 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact#contact-form"
+                href="/contact"
                 className="inline-flex items-center justify-center rounded-lg bg-[#154695] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#159FD0]"
               >
                 Request a Quote →

@@ -6,8 +6,8 @@ import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Globe, Mail, MapPin, Phone } from "lucide-react";
-import { COMPANY_INFO } from "@/data/catalog";
+import { ChevronDown, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { COMPANY_INFO, PRODUCT_CATEGORIES, PRODUCTS } from "@/data/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,7 +22,19 @@ function ContactForm() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [product, setProduct] = useState(initialProduct);
+  const [category, setCategory] = useState(() => {
+    if (!initialProduct) return "";
+    const matched = PRODUCTS.find(
+      (p) => p.model.toLowerCase() === initialProduct.toLowerCase()
+    );
+    return matched ? matched.categorySlug : "";
+  });
   const [message, setMessage] = useState("");
+
+  const categories = PRODUCT_CATEGORIES.filter((c) => c.slug !== "all");
+  const filteredProducts = category
+    ? PRODUCTS.filter((p) => p.categorySlug === category)
+    : PRODUCTS;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -137,17 +149,60 @@ function ContactForm() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-700">
-              Product / Machine of Interest
-            </label>
-            <input
-              type="text"
-              value={product}
-              onChange={(e) => setProduct(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0095D9] focus:outline-none"
-              placeholder="e.g., VE-90, PW 0860AC, PP Strap"
-            />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-bold text-slate-700">
+                Product Category
+              </label>
+              <div className="relative mt-1">
+                <select
+                  value={category}
+                  onChange={(e) => {
+                    const nextCat = e.target.value;
+                    setCategory(nextCat);
+                    setProduct(nextCat === "pp-strap" ? "PP Strap / Strapping Tape" : "");
+                  }}
+                  className="w-full appearance-none rounded-lg border border-slate-300 bg-white py-2.5 pl-3.5 pr-9 text-sm text-slate-700 transition focus:border-[#0095D9] focus:outline-none"
+                >
+                  <option value="">All Categories</option>
+                  {categories.map((cat) => (
+                    <option key={cat.slug} value={cat.slug}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700">
+                Product / Machine of Interest
+              </label>
+              <div className="relative mt-1">
+                <select
+                  value={product}
+                  onChange={(e) => setProduct(e.target.value)}
+                  className="w-full appearance-none rounded-lg border border-slate-300 bg-white py-2.5 pl-3.5 pr-9 text-sm text-slate-700 transition focus:border-[#0095D9] focus:outline-none"
+                >
+                  <option value="">Select a product...</option>
+                  {category === "pp-strap" && (
+                    <option value="PP Strap / Strapping Tape">
+                      PP Strap / Strapping Tape
+                    </option>
+                  )}
+                  {filteredProducts.map((item) => (
+                    <option key={item.id} value={item.model}>
+                      {item.model}
+                    </option>
+                  ))}
+                  <option value="Other / Custom Requirement">
+                    Other / Custom Requirement
+                  </option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              </div>
+            </div>
           </div>
 
           <div>
